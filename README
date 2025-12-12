@@ -1,0 +1,19 @@
+
+result :
+Running Baseline (Naive Vector)...
+Time: 22.42 s
+Center Temp: 1.27197 (Check)
+
+Running Memory Optimized (Flat Array)...
+Time: 4.04936 s
+Center Temp: 1.27197 (Check)
+thread_num = 20
+
+Running Parallel Version (20 threads)...
+Time: 11.2727 s
+Center Temp: 1.27197 (Check)
+
+Using User's ThreadPool with 20 threads.
+Grid: 2032x2032
+Time: 2.08888 s
+Center Temp: 1.27197 (Check)
