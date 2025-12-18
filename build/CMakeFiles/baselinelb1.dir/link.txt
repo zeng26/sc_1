@@ -1,2 +1,0 @@
-/usr/bin/ar qc libbaselinelb1.a CMakeFiles/baselinelb1.dir/src/baseline.cpp.o
-/usr/bin/ranlib libbaselinelb1.a
