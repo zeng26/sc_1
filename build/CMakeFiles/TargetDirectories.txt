@@ -1,0 +1,11 @@
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/baselinelb.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/baselinelb1.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/baseline.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/new_baseline.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/thread_baseline.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/thread_pool_baseline.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/numa_thread_pool.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/openmp_final.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/openmp_baseline.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/edit_cache.dir
+/home/zwx/program/c++/sc/heat_diffusion/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -O3 -DNDEBUG -shared -Wl,-soname,libbaselinelb.so -o libbaselinelb.so CMakeFiles/baselinelb.dir/src/baseline.cpp.o 
