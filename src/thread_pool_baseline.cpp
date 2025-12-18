@@ -10,7 +10,8 @@
 #include <stdexcept>
 #include <algorithm>
 #include <chrono>
-#define N_size 2032
+#include <omp.h>
+#define N_size 5000
 #define Step_size 500
 // ==========================================
 // 1. 你的 ThreadPool 实现 (稍作整理)
@@ -85,6 +86,13 @@ public:
     HeatGrid(int N) : size(N) {
         data = std::make_unique<double[]>(N * N);
         std::fill(data.get(), data.get() + N * N, 0.0);
+
+    //    #paramel omp parallel for schedule(static)
+    //    for(int i =0 ;i<N*N ;i++)
+    //    {
+    //     data[i]=0.0
+
+    //    }
     }
     // 获取行指针，用于指针提升优化
     inline double* row(int y) { return &data[y * size]; }
@@ -127,8 +135,8 @@ int main() {
     if (n_threads == 0) n_threads = 4;
     Threadpool pool(n_threads); 
 
-    std::cout << "Using User's ThreadPool with " << n_threads << " threads." << std::endl;
-    std::cout << "Grid: " << N << "x" << N << std::endl;
+    std::cout << "V5:Using User's ThreadPool with " << n_threads << " threads." << std::endl;
+  //  std::cout << "Grid: " << N << "x" << N << std::endl;
 
     auto start = std::chrono::high_resolution_clock::now();
 

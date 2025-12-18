@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <chrono>
 #include <thread> // 多线程头文件
-#define N_size 2032
+#define N_size 5000
 #define Step_size 500
 class HeatGrid {
     int size;
@@ -43,11 +43,11 @@ int main() {
     unsigned int n_threads = std::thread::hardware_concurrency();
     // 防止检测失败，保底用 4 线程
     if (n_threads == 0) n_threads = 4; 
-    std::cout<<"thread_num = "<<n_threads<<std::endl;
+   // std::cout<<"thread_num = "<<n_threads<<std::endl;
     std::vector<std::thread> threads;
     int chunk_size = N / n_threads;
 
-    std::cout << "Running Parallel Version (" << n_threads << " threads)..." << std::endl;
+    std::cout << "V4:Running thread Version (" << n_threads << " threads)..." << std::endl;
     auto start = std::chrono::high_resolution_clock::now();
 
     for (int i = 0; i < STEPS; ++i) {

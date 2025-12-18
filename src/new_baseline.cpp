@@ -3,7 +3,7 @@
 #include <memory>
 #include <algorithm>
 #include <chrono>
-#define N_size 2032
+#define N_size 5000
 #define Step_size 500
 class HeatGrid {
     int size;
@@ -68,7 +68,7 @@ int main() {
 
     grid_a.at(N/2, N/2) = 1000.0;
 
-    std::cout << "Running Memory Optimized (Flat Array)..." << std::endl;
+    std::cout << "V2:Running Memory Optimized ..." << std::endl;
     auto start = std::chrono::high_resolution_clock::now();
 
     for (int i = 0; i < STEPS; ++i) {
