@@ -2,6 +2,8 @@
 #include <vector>
 #include <chrono>
 #include <numeric>
+#include <string>  // std::stoi
+#include <cstdlib> // std::atoi
 #define N_size 5000
 #define Step_size 500
 
@@ -18,10 +20,19 @@ void update(const Grid& old_g, Grid& new_g) {
     }
 }
 
-int main() {
-    const int N = N_size;
-    const int STEPS = Step_size;
-
+int main(int argc, char* argv[]) {
+     int N = N_size;
+     int STEPS = Step_size;
+     int THREADS=1;
+    if (argc > 1) {
+        N = std::atoi(argv[1]); // 把字符串转成整数
+    }
+    if (argc > 2) {
+        STEPS = std::atoi(argv[2]);
+    }
+    if (argc > 3) {
+        THREADS = std::atoi(argv[3]);
+    }
     // 初始化：分配过程就会产生大量内存碎片
     Grid grid_a(N, std::vector<double>(N, 0.0));
     Grid grid_b(N, std::vector<double>(N, 0.0));
