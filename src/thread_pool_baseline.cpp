@@ -122,9 +122,19 @@ void update_block_task(const HeatGrid* old_g, HeatGrid* new_g, int start_y, int 
 // ==========================================
 // 3. Main：用线程池编排任务
 // ==========================================
-int main() {
-    const int N = N_size;      // 保持大规模
-    const int STEPS = Step_size;   // 保持步数
+int main(int argc, char* argv[]) {
+     int N = N_size;
+     int STEPS = Step_size;
+     int THREADS=1;
+    if (argc > 1) {
+        N = std::atoi(argv[1]); // 把字符串转成整数
+    }
+    if (argc > 2) {
+        STEPS = std::atoi(argv[2]);
+    }
+    if (argc > 3) {
+        THREADS = std::atoi(argv[3]);
+    }
     
     // 初始化
     HeatGrid grid_a(N); grid_a.at(N/2, N/2) = 1000.0;

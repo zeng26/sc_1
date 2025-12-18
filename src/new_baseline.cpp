@@ -59,9 +59,19 @@ int N = old_g.getSize();
     }
 }
 
-int main() {
-    const int N =N_size;
-    const int STEPS = Step_size;
+int main(int argc, char* argv[]) {
+     int N = N_size;
+     int STEPS = Step_size;
+     int THREADS=1;
+    if (argc > 1) {
+        N = std::atoi(argv[1]); // 把字符串转成整数
+    }
+    if (argc > 2) {
+        STEPS = std::atoi(argv[2]);
+    }
+    if (argc > 3) {
+        THREADS = std::atoi(argv[3]);
+    }
 
     HeatGrid grid_a(N);
     HeatGrid grid_b(N);
