@@ -122,7 +122,7 @@ int main() {
     std::cout << "开始 3D 仿真..." << std::endl;
     auto start = std::chrono::high_resolution_clock::now();
 
-    for (int t = 0; t < 1000; ++t) {
+    for (int t = 0; t < 500; ++t) {
         sim.update(t);
         if(t % 100 == 0) std::cout << "Step " << t << " done." << std::endl;
     }
