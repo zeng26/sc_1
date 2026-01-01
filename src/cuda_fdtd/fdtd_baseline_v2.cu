@@ -3,7 +3,8 @@
 #include <cmath>
 #include <cuda_runtime.h>
 #include <stdio.h>
-
+#define NN 200
+#define Steps 500
 // --- 物理常数 ---
 const double C0 = 299792458.0;
 const double MU0 = 4.0 * M_PI * 1e-7;
@@ -303,9 +304,9 @@ void run_simulation_soa(int N, int steps, double res) {
 }
 
 int main() {
-    int N = 100;    // 100^3 网格
+ //   int N = 100;    // 100^3 网格
     double res = 1e-3; 
-    int steps = 1000; // 迭代 1000 次，让性能差异更明显
+  //  int steps = 1000; // 迭代 1000 次，让性能差异更明显
 
     std::cout << "--- Starting Comparison ---" << std::endl;
 
@@ -313,10 +314,10 @@ int main() {
     // 为了公平对比，这里也需要正确分配 dummy_ptr (虽然 AoS 内部分配了)
     // 但原函数 run_simulation 内部只分配了 device 端，所以传 nullptr 进去是安全的
     grid_aos *dummy_ptr = nullptr;
-    run_simulation(dummy_ptr, N, steps, res);
+    run_simulation(dummy_ptr, NN, Steps, res);
 
     // 2. 运行 SoA 版本
-    run_simulation_soa(N, steps, res);
+    run_simulation_soa(NN, Steps, res);
 
     return 0;
 }

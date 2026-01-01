@@ -84,3 +84,13 @@ add_executable(fdtd_baseline_cu_v2 ./src/cuda_fdtd/fdtd_baseline_v2.cu)
 target_link_libraries(fdtd_baseline_cu_v2 PRIVATE CUDA::cudart)
 set_target_properties(fdtd_baseline_cu_v2 PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/fdtd_cuda")
+
+    add_executable(fdtd_baseline_cu_v3 ./src/cuda_fdtd/fdtd_baseline_v3.cu)
+target_link_libraries(fdtd_baseline_cu_v3 PRIVATE CUDA::cudart)
+set_target_properties(fdtd_baseline_cu_v3 PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/fdtd_cuda")
+
+        add_executable(fdtd_baseline_cu_v4 ./src/cuda_fdtd/fdtd_baseline_v4.cu)
+target_link_libraries(fdtd_baseline_cu_v4 PRIVATE CUDA::cudart)
+set_target_properties(fdtd_baseline_cu_v4 PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/fdtd_cuda")

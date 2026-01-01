@@ -3,7 +3,8 @@
 #include <cmath>
 #include <cuda_runtime.h>
 #include <stdio.h>
-
+#define NN 200
+#define Steps 500
 // --- 物理常数 ---
 const double C0 = 299792458.0;
 const double MU0 = 4.0 * M_PI * 1e-7;
@@ -167,15 +168,15 @@ void run_simulation(grid_aos *h_grid, int N, int steps, double res) {
 }
 
 int main() {
-    int N = 100;    // 网格大小 100x100x100
+    //int N = 100;    // 网格大小 100x100x100
     double res = 1e-3; // 空间步长 1mm
-    int steps = 500;   // 迭代次数
+   // int steps = 500;   // 迭代次数
 
     // 虽然 AoS 在 Device 上分配了，但 Host 端通常也需要一个 buffer
     // 这里为了演示方便，只负责启动 Kernel，不处理 Host 端数据验证
     grid_aos *dummy_ptr = nullptr; 
     
-    run_simulation(dummy_ptr, N, steps, res);
+    run_simulation(dummy_ptr, NN, Steps, res);
 
     return 0;
 }
